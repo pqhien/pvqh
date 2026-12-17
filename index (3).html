@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo Thực tập Tốt nghiệp — Phạm Vũ Quang Hiển | ĐH Hải Phòng</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#172554'
+            }
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(15, 23, 42, 0.05)',
+            card: '0 4px 20px rgba(30, 58, 138, 0.06)',
+            float: '0 16px 40px rgba(30, 58, 138, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Tùy chỉnh thanh cuộn và hiệu ứng chuyển cảnh mượt mà */
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Hiệu ứng xuất hiện khi cuộn trang */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hiệu ứng tab / panel chuyển mượt */
+    .smooth-panel {
+      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Thanh tiến độ đọc báo cáo ở đầu trang */
+    #scroll-progress {
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* Tùy chỉnh thanh cuộn bảng trên thiết bị nhỏ */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-700 selection:text-white">
+
+  <!-- Thanh tiến độ cuộn trang -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-100">
+    <div id="scroll-progress" class="h-full bg-gradient-to-r from-blue-800 via-blue-600 to-sky-500"></div>
+  </div>
+
+  <!-- Thanh điều hướng chính (Sticky Navbar) -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-18">
+        <!-- Logo & Tên đề tài -->
+        <a href="#tong-quan" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 to-blue-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200">
+            <i class="fa-solid fa-motorcycle text-base"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-extrabold text-blue-950 tracking-tight">BÁO CÁO THỰC TẬP</span>
+            <span class="block text-[11px] sm:text-xs font-medium text-slate-500">CNTT3.K24 • ĐH Hải Phòng</span>
+          </div>
+        </a>
+
+        <!-- Menu điều hướng desktop -->
+        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-1">
+          <a href="#tong-quan" data-nav-link class="nav-item px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-900 hover:bg-blue-50/80 transition-all">Tổng quan</a>
+          <a href="#cong-nghe" data-nav-link class="nav-item px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-900 hover:bg-blue-50/80 transition-all">Công nghệ &amp; Nghiệp vụ</a>
+          <a href="#phan-tich-thiet-ke" data-nav-link class="nav-item px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-900 hover:bg-blue-50/80 transition-all">Phân tích &amp; Thiết kế</a>
+          <a href="#kiem-thu" data-nav-link class="nav-item px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-900 hover:bg-blue-50/80 transition-all">Kiểm thử</a>
+          <a href="#nhat-ky-ket-luan" data-nav-link class="nav-item px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-900 hover:bg-blue-50/80 transition-all">Nhật ký &amp; Kết luận</a>
+        </nav>
+
+        <!-- Nút hành động nhanh & Mobile menu trigger -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openQuickModal()"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-compass"></i>
+            <span>Xem nhanh phần</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer"
+          >
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu điều hướng di động -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-lg">
+      <div class="px-4 py-4 space-y-1.5">
+        <a href="#tong-quan" class="mobile-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+          <i class="fa-solid fa-building w-4 text-blue-700"></i>
+          <span>1. Tổng quan báo cáo &amp; đơn vị thực tập</span>
+        </a>
+        <a href="#cong-nghe" class="mobile-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+          <i class="fa-solid fa-layer-group w-4 text-blue-700"></i>
+          <span>2. Cơ sở lý thuyết, công nghệ &amp; quy tắc</span>
+        </a>
+        <a href="#phan-tich-thiet-ke" class="mobile-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+          <i class="fa-solid fa-diagram-project w-4 text-blue-700"></i>
+          <span>3. Phân tích thiết kế, CSDL &amp; giao diện</span>
+        </a>
+        <a href="#kiem-thu" class="mobile-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+          <i class="fa-solid fa-vial-circle-check w-4 text-blue-700"></i>
+          <span>4. Kịch bản kiểm thử (TC01 – TC12)</span>
+        </a>
+        <a href="#nhat-ky-ket-luan" class="mobile-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">
+          <i class="fa-solid fa-calendar-check w-4 text-blue-700"></i>
+          <span>5. Nhật ký 8 tuần, kết luận &amp; hướng phát triển</span>
+        </a>
+        <div class="pt-2">
+          <button
+            type="button"
+            onclick="closeMobileMenu(); openQuickModal();"
+            class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-900 text-white text-sm font-semibold shadow-sm cursor-pointer"
+          >
+            <i class="fa-solid fa-compass"></i>
+            <span>Điều hướng nhanh chi tiết</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Thanh điều hướng nhanh từng phần (Quick Jump Strip) -->
+  <div class="bg-slate-50/90 border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+      <span class="text-xs font-semibold uppercase tracking-wider text-blue-900 shrink-0 mr-1">
+        <i class="fa-solid fa-bolt mr-1 text-blue-600"></i>Xem nhanh:
+      </span>
+      <a href="#co-cau-chu-ky" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-900 text-xs font-medium text-slate-700 shadow-2xs transition-all">
+        Chu kỳ bảo dưỡng
+      </a>
+      <a href="#quy-tac-nghiep-vu" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-900 text-xs font-medium text-slate-700 shadow-2xs transition-all">
+        3 Quy tắc cốt lõi (+2.000 km / +60 ngày)
+      </a>
+      <a href="#yeu-cau-usecase" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-900 text-xs font-medium text-slate-700 shadow-2xs transition-all">
+        11 Chức năng &amp; Use Case
+      </a>
+      <a href="#mo-hinh-du-lieu" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-900 text-xs font-medium text-slate-700 shadow-2xs transition-all">
+        CSDL &amp; Phân quyền
+      </a>
+      <a href="#giao-dien-ma-nguon" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-900 text-xs font-medium text-slate-700 shadow-2xs transition-all">
+        Giao diện &amp; ServiceRecordModel
+      </a>
+      <a href="#kiem-thu" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-900 text-xs font-medium text-slate-700 shadow-2xs transition-all">
+        12 Test Case (100% Pass)
+      </a>
+      <a href="#huong-phat-trien" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-900 text-xs font-medium text-slate-700 shadow-2xs transition-all">
+        Hướng phát triển (QR, VietQR)
+      </a>
+    </div>
+  </div>
+
+  <!-- PHẦN 1: TỔNG QUAN BÁO CÁO & ĐƠN VỊ THỰC TẬP -->
+  <section id="tong-quan" class="pt-10 pb-16 sm:pt-14 sm:pb-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 text-white p-6 sm:p-10 lg:p-14 shadow-float relative overflow-hidden">
+        <!-- Trang trí nền nhẹ nhàng -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-400/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-sky-300/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-xs border border-white/20 text-xs sm:text-sm font-medium text-blue-50">
+              <i class="fa-solid fa-graduation-cap text-sky-300"></i>
+              <span>BÁO CÁO THỰC TẬP TỐT NGHIỆP • THÁNG 12/2026</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight text-white">
+              Xây dựng ứng dụng quản lý bảo dưỡng xe máy trên nền tảng di động
+            </h1>
+
+            <p class="text-sm sm:text-base lg:text-lg text-blue-100/95 leading-relaxed max-w-2xl">
+              Thực hiện tại <strong class="text-white font-semibold">Công ty TNHH Tất Thành Vũ</strong> trong đợt thực tập <strong class="text-white font-semibold">08 tuần</strong> — số hóa quy trình tiếp nhận xe, đặt lịch bảo dưỡng, lập phiếu dịch vụ, quản lý tồn kho phụ tùng và nhắc lịch định kỳ trên nền tảng Flutter &amp; Firebase.
+            </p>
+
+            <!-- Các nút điều hướng nhanh chính -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#cong-nghe" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-blue-950 hover:bg-blue-50 active:scale-[0.98] font-bold text-sm shadow-md transition-all">
+                <span>Khám phá công nghệ &amp; quy tắc</span>
+                <i class="fa-solid fa-arrow-right text-blue-700"></i>
+              </a>
+              <a href="#phan-tich-thiet-ke" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-800/80 hover:bg-blue-800 border border-white/25 text-white active:scale-[0.98] font-semibold text-sm transition-all">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span>Xem giao diện &amp; mã nguồn</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Thẻ thông tin sinh viên & hướng dẫn -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-white text-slate-900 p-5 sm:p-6 shadow-xl border border-blue-100">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Hồ sơ thực tập</span>
+                  <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">Trường Đại học Hải Phòng</h2>
+                  <p class="text-xs text-slate-500">Khoa Công nghệ thông tin</p>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center font-bold text-lg border border-blue-100">
+                  <i class="fa-solid fa-university"></i>
+                </div>
+              </div>
+
+              <dl class="space-y-2.5 text-sm">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2 py-1 border-b border-slate-50">
+                  <dt class="text-slate-500 font-medium">Sinh viên thực hiện:</dt>
+                  <dd class="font-bold text-slate-900">Phạm Vũ Quang Hiển</dd>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2 py-1 border-b border-slate-50">
+                  <dt class="text-slate-500 font-medium">Mã số sinh viên:</dt>
+                  <dd class="font-mono font-bold text-blue-800">233148201160</dd>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2 py-1 border-b border-slate-50">
+                  <dt class="text-slate-500 font-medium">Lớp / Chuyên ngành:</dt>
+                  <dd class="font-semibold text-slate-800">CNTT3.K24 / Công nghệ thông tin</dd>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2 py-1 border-b border-slate-50">
+                  <dt class="text-slate-500 font-medium">GV hướng dẫn:</dt>
+                  <dd class="font-semibold text-slate-800">ThS. Phạm Thị Thùy Ni</dd>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2 py-1 border-b border-slate-50">
+                  <dt class="text-slate-500 font-medium">CBHD tại đơn vị:</dt>
+                  <dd class="font-semibold text-slate-800">Thạch Thị Huyền</dd>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2 py-1">
+                  <dt class="text-slate-500 font-medium">Đơn vị thực tập:</dt>
+                  <dd class="font-bold text-blue-900">Công ty TNHH Tất Thành Vũ</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Các chỉ số nổi bật của báo cáo -->
+      <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-8">
+        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-100 hover:shadow-card transition-all">
+          <div class="text-2xl sm:text-3xl font-extrabold text-blue-900">08 Tuần</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Thời gian thực tập (Tháng 12/2026)</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-100 hover:shadow-card transition-all">
+          <div class="text-2xl sm:text-3xl font-extrabold text-blue-900">11 Chức năng</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Yêu cầu cốt lõi (F01 – F11)</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-100 hover:shadow-card transition-all">
+          <div class="text-2xl sm:text-3xl font-extrabold text-blue-900">08 Thực thể</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Mô hình CSDL chuẩn hóa</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-100 hover:shadow-card transition-all">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700">12/12 Pass</div>
+          <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">100% kịch bản kiểm thử đạt</div>
+        </div>
+      </div>
+
+      <!-- Giới thiệu doanh nghiệp, lý do chọn đề tài & cơ cấu tổ chức -->
+      <div id="co-cau-chu-ky" class="reveal mt-14 pt-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider">Chương 1 • Tổng quan</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Đơn vị thực tập, cơ cấu tổ chức &amp; chu kỳ bảo dưỡng</h2>
+          </div>
+          <p class="text-sm text-slate-600 max-w-xl">
+            Khảo sát thực tế tại Công ty TNHH Tất Thành Vũ cho thấy nhu cầu cấp thiết số hóa sổ sách, tra cứu nhanh theo biển số, quản lý xuất kho phụ tùng và nhắc lịch định kỳ.
+          </p>
+        </div>
+
+        <!-- 4 Khối cơ cấu tổ chức tại Công ty TNHH Tất Thành Vũ -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-blue-900 text-white flex items-center justify-center mb-4">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Ban Giám đốc</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Điều hành chung hoạt động kinh doanh, phê duyệt định mức vật tư, chính sách giá và giám sát chất lượng dịch vụ.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-blue-700 text-white flex items-center justify-center mb-4">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Tiếp nhận &amp; CSKH</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Tiếp đón khách hàng, kiểm tra phương tiện, ghi nhận tình trạng ban đầu, tư vấn gói bảo dưỡng và bàn giao xe.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-4">
+              <i class="fa-solid fa-wrench"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Tổ Kỹ thuật &amp; Sửa chữa</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Kiểm tra kỹ thuật chi tiết, bảo dưỡng định kỳ, thay thế phụ tùng theo phiếu dịch vụ và nghiệm thu vận hành.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center mb-4">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Kho &amp; Kế toán</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Quản lý xuất – nhập – tồn kho phụ tùng, vật tư tiêu hao và tổng hợp báo cáo doanh thu, chi phí định kỳ.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bảng 1.1: Chu kỳ bảo dưỡng định kỳ tham khảo -->
+        <div class="rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden">
+          <div class="px-5 py-4 bg-blue-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base sm:text-lg">Bảng 1.1: Chu kỳ bảo dưỡng định kỳ tham khảo cho xe máy</h3>
+              <p class="text-xs text-blue-200">Cơ sở thiết lập quy tắc nhắc lịch tự động theo quãng đường (km) và thời gian</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-medium self-start sm:self-auto">
+              <i class="fa-solid fa-clock-rotate-left"></i> 7 Hạng mục phổ biến
+            </span>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-blue-50 text-blue-950 border-b border-blue-100">
+                  <th class="py-3.5 px-4 font-bold">Hạng mục bảo dưỡng</th>
+                  <th class="py-3.5 px-4 font-bold">Chu kỳ quãng đường</th>
+                  <th class="py-3.5 px-4 font-bold">Chu kỳ thời gian</th>
+                  <th class="py-3.5 px-4 font-bold">Nội dung kỹ thuật thực hiện</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-blue-50/40 transition-colors">
+                  <td class="py-3.5 px-4 font-semibold text-slate-900">Dầu nhớt động cơ</td>
+                  <td class="py-3.5 px-4 font-medium text-blue-800 whitespace-nowrap">1.500 – 2.500 km</td>
+                  <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">1,5 – 3 tháng</td>
+                  <td class="py-3.5 px-4 text-slate-600">Xả dầu cũ, vệ sinh lưới lọc và thay dầu mới đúng cấp nhớt</td>
+                </tr>
+                <tr class="hover:bg-blue-50/40 transition-colors">
+                  <td class="py-3.5 px-4 font-semibold text-slate-900">Dầu hộp số (dầu láp)</td>
+                  <td class="py-3.5 px-4 font-medium text-blue-800 whitespace-nowrap">5.000 – 6.000 km</td>
+                  <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">6 tháng</td>
+                  <td class="py-3.5 px-4 text-slate-600">Thay dầu láp định kỳ đối với các dòng xe tay ga</td>
+                </tr>
+                <tr class="hover:bg-blue-50/40 transition-colors">
+                  <td class="py-3.5 px-4 font-semibold text-slate-900">Lọc gió động cơ</td>
+                  <td class="py-3.5 px-4 font-medium text-blue-800 whitespace-nowrap">4.000 – 10.000 km</td>
+                  <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">4 – 8 tháng</td>
+                  <td class="py-3.5 px-4 text-slate-600">Kiểm tra vệ sinh (lọc giấy khô) hoặc thay mới (lọc tẩm dầu)</td>
+                </tr>
+                <tr class="hover:bg-blue-50/40 transition-colors">
+                  <td class="py-3.5 px-4 font-semibold text-slate-900">Bugi đánh lửa</td>
+                  <td class="py-3.5 px-4 font-medium text-blue-800 whitespace-nowrap">8.000 – 10.000 km</td>
+                  <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">8 – 12 tháng</td>
+                  <td class="py-3.5 px-4 text-slate-600">Kiểm tra khe hở điện cực, đánh sạch muội than hoặc thay mới</td>
+                </tr>
+                <tr class="hover:bg-blue-50/40 transition-colors">
+                  <td class="py-3.5 px-4 font-semibold text-slate-900">Hệ thống truyền động</td>
+                  <td class="py-3.5 px-4 font-medium text-blue-800 whitespace-nowrap">4.000 – 15.000 km</td>
+                  <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">4 – 12 tháng</td>
+                  <td class="py-3.5 px-4 text-slate-600">Tăng xích, bôi trơn nhông xích (xe số) hoặc vệ sinh nồi, dây curoa (xe ga)</td>
+                </tr>
+                <tr class="hover:bg-blue-50/40 transition-colors">
+                  <td class="py-3.5 px-4 font-semibold text-slate-900">Hệ thống phanh &amp; lốp</td>
+                  <td class="py-3.5 px-4 font-medium text-blue-800 whitespace-nowrap">3.000 – 5.000 km</td>
+                  <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">3 – 4 tháng</td>
+                  <td class="py-3.5 px-4 text-slate-600">Đo độ mòn má phanh, kiểm tra dầu phanh, áp suất và độ sâu gai lốp</td>
+                </tr>
+                <tr class="hover:bg-blue-50/40 transition-colors">
+                  <td class="py-3.5 px-4 font-semibold text-slate-900">Nước làm mát &amp; ắc quy</td>
+                  <td class="py-3.5 px-4 font-medium text-blue-800 whitespace-nowrap">10.000 – 15.000 km</td>
+                  <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">12 tháng</td>
+                  <td class="py-3.5 px-4 text-slate-600">Bổ sung/thay dung dịch làm mát và đo điện áp bình ắc quy</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN 2: CƠ SỞ LÝ THUYẾT, CÔNG NGHỆ & 3 QUY TẮC NGHIỆP VỤ CỐT LÕI -->
+  <section id="cong-nghe" class="py-16 sm:py-20 bg-slate-50/80 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal max-w-3xl mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider">Chương 2 • Công nghệ &amp; Kiến trúc</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Ngăn xếp công nghệ, kiến trúc phân lớp &amp; quy tắc cốt lõi</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">
+          Ứng dụng được xây dựng theo kiến trúc phân lớp (Presentation – Business Logic – Data Layer) kết hợp dịch vụ Firebase nhằm đảm bảo đồng bộ dữ liệu thời gian thực và hỗ trợ lưu đệm ngoại tuyến.
+        </p>
+      </div>
+
+      <!-- Lưới công nghệ sử dụng -->
+      <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-mobile-screen"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-slate-900">Flutter &amp; Dart</h3>
+              <span class="text-xs text-blue-700 font-medium">UI Đa nền tảng &amp; AOT</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ngôn ngữ Dart hỗ trợ Sound Null Safety và biên dịch AOT cho hiệu năng mượt mà 60–120 fps. Giao diện đóng gói Widget chuẩn Material Design 3.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-slate-900">Provider / Riverpod</h3>
+              <span class="text-xs text-blue-700 font-medium">Quản lý trạng thái một chiều</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tách biệt tầng trạng thái khỏi tầng hiển thị, cập nhật tức thì khi lịch hẹn đổi trạng thái (Chờ xác nhận, Đang xử lý, Hoàn thành).
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-shield-halved"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-slate-900">Firebase Authentication</h3>
+              <span class="text-xs text-blue-700 font-medium">Xác thực &amp; Phân quyền RBAC</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Hỗ trợ xác thực qua Email/Mật khẩu hoặc mã OTP số điện thoại, kiểm soát chặt chẽ 3 vai trò: <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">customer</code>, <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">staff</code>, <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">admin</code>.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-database"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-slate-900">Cloud Firestore</h3>
+              <span class="text-xs text-blue-700 font-medium">NoSQL Realtime &amp; Offline</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Đồng bộ thời gian thực giữa ứng dụng chủ xe và kỹ thuật viên; hỗ trợ Offline Persistence giúp lập phiếu dịch vụ khi mạng xưởng chập chờn.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-bell"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-slate-900">FCM &amp; Local Notifications</h3>
+              <span class="text-xs text-blue-700 font-medium">Thông báo đẩy &amp; nhắc định kỳ</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Kết hợp thông báo đẩy khi xác nhận/hoàn tất lịch hẹn và thông báo cục bộ trên Android nhắc chủ xe khi sắp tới hạn bảo dưỡng.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-card transition-all">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-layer-group"></i>
+            </span>
+            <div>
+              <h3 class="font-bold text-slate-900">Kiến trúc phân lớp (3 Tầng)</h3>
+              <span class="text-xs text-blue-700 font-medium">UI • Business Logic • Data</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tầng Giao diện tiếp nhận thao tác; Tầng Nghiệp vụ kiểm tra dữ liệu và tính toán; Tầng Truy cập dữ liệu giao tiếp trực tiếp với Firebase.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Quy tắc nghiệp vụ cốt lõi -->
+      <div id="quy-tac-nghiep-vu" class="reveal pt-2">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-blue-950 mb-5 flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-blue-900 text-white text-sm flex items-center justify-center">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </span>
+          <span>3 Quy tắc nghiệp vụ cốt lõi của hệ thống</span>
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Quy tắc 1 -->
+          <div class="rounded-2xl bg-white border-2 border-blue-100 p-6 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-blue-900 text-white text-xs font-bold">QUY TẮC 01</span>
+                <i class="fa-solid fa-calendar-plus text-blue-700 text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 mb-2">Dự báo mốc bảo dưỡng kế tiếp</h4>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Khi hoàn tất phiếu dịch vụ có thay dầu động cơ tại <code class="text-xs bg-blue-50 text-blue-900 px-1.5 py-0.5 rounded font-semibold">Odo_hiện_tại</code> vào ngày <code class="text-xs bg-blue-50 text-blue-900 px-1.5 py-0.5 rounded font-semibold">T_thực_hiện</code>, hệ thống tự động đề xuất mốc nhắc theo điều kiện đến trước:
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm font-mono font-bold text-blue-950 space-y-1">
+              <div>Odo_nhắc = Odo_hiện_tại + 2.000 km</div>
+              <div class="text-blue-700 font-sans font-semibold">HOẶC</div>
+              <div>Ngày_nhắc = T_thực_hiện + 60 ngày</div>
+            </div>
+          </div>
+
+          <!-- Quy tắc 2 -->
+          <div class="rounded-2xl bg-white border-2 border-blue-100 p-6 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-blue-800 text-white text-xs font-bold">QUY TẮC 02</span>
+                <i class="fa-solid fa-calculator text-blue-700 text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 mb-2">Tính tổng chi phí phiếu dịch vụ</h4>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Tổng tiền thanh toán của mỗi phiếu dịch vụ được tính tự động từ công dịch vụ và phụ tùng xuất dùng theo giá tại thời điểm lập phiếu:
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm font-mono font-bold text-blue-950 leading-relaxed">
+              TotalCost = Σ(SL_dịch_vụ × Đơn_giá) + Σ(SL_phụ_tùng × Giá_bán_xuất)
+            </div>
+          </div>
+
+          <!-- Quy tắc 3 -->
+          <div class="rounded-2xl bg-white border-2 border-blue-100 p-6 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full bg-blue-700 text-white text-xs font-bold">QUY TẮC 03</span>
+                <i class="fa-solid fa-warehouse text-blue-700 text-xl"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 mb-2">Khấu trừ tồn kho an toàn</h4>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Số lượng tồn kho chỉ được trừ chính thức khi phiếu dịch vụ chuyển sang trạng thái <strong class="text-emerald-700">“Hoàn thành”</strong>, đồng thời lưu giá bán lúc xuất để bảo toàn lịch sử tài chính và chặn nếu vượt tồn kho.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900">
+              <i class="fa-solid fa-shield-check mr-1.5 text-emerald-700"></i>
+              Trạng thái = "Hoàn thành" → Khấu trừ kho &amp; chốt giá bán
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN 3: PHÂN TÍCH THIẾT KẾ & TRIỂN KHAI -->
+  <section id="phan-tich-thiet-ke" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal max-w-3xl mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider">Chương 3 • Phân tích, Thiết kế &amp; Triển khai</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Chức năng, Use Case, Cơ sở dữ liệu &amp; Giao diện</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">
+          Chuyển đổi chuyển tab bên dưới để xem chi tiết 11 yêu cầu chức năng (F01–F11), đặc tả Use Case trọng tâm, cấu trúc bảng dữ liệu, ma trận phân quyền và giao diện / mã nguồn Dart.
+        </p>
+      </div>
+
+      <!-- Khối 3A: 11 Yêu cầu chức năng (F01 - F11) & Đặc tả Use Case -->
+      <div id="yeu-cau-usecase" class="reveal space-y-8 mb-14">
+        <div class="rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden">
+          <div class="px-5 py-4 bg-blue-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base sm:text-lg">Bảng 3.1: Danh sách 11 yêu cầu chức năng của hệ thống (F01 – F11)</h3>
+              <p class="text-xs text-blue-200">Phân bổ rõ ràng theo từng tác nhân và luồng nghiệp vụ tại xưởng</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="filterFunctions('ALL')" id="btn-fn-ALL" class="fn-filter-btn px-3 py-1 rounded-lg bg-white text-blue-950 text-xs font-bold cursor-pointer transition-all">Tất cả (11)</button>
+              <button type="button" onclick="filterFunctions('CHU_XE')" id="btn-fn-CHU_XE" class="fn-filter-btn px-3 py-1 rounded-lg bg-blue-800/80 hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer transition-all">Chủ xe</button>
+              <button type="button" onclick="filterFunctions('NHAN_VIEN')" id="btn-fn-NHAN_VIEN" class="fn-filter-btn px-3 py-1 rounded-lg bg-blue-800/80 hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer transition-all">Nhân viên</button>
+              <button type="button" onclick="filterFunctions('ADMIN')" id="btn-fn-ADMIN" class="fn-filter-btn px-3 py-1 rounded-lg bg-blue-800/80 hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer transition-all">Quản trị</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-blue-50 text-blue-950 border-b border-blue-100">
+                  <th class="py-3 px-4 font-bold w-20">Mã</th>
+                  <th class="py-3 px-4 font-bold">Tên chức năng</th>
+                  <th class="py-3 px-4 font-bold">Tác nhân</th>
+                  <th class="py-3 px-4 font-bold">Mô tả nghiệp vụ</th>
+                </tr>
+              </thead>
+              <tbody id="functions-tbody" class="divide-y divide-slate-100">
+                <tr data-roles="CHU_XE NHAN_VIEN ADMIN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F01</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Đăng ký / Đăng nhập</td>
+                  <td class="py-3 px-4 text-slate-700">Tất cả</td>
+                  <td class="py-3 px-4 text-slate-600">Tạo tài khoản, đăng nhập, đăng xuất và bảo mật phiên làm việc</td>
+                </tr>
+                <tr data-roles="CHU_XE NHAN_VIEN ADMIN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F02</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Quản lý hồ sơ cá nhân</td>
+                  <td class="py-3 px-4 text-slate-700">Tất cả</td>
+                  <td class="py-3 px-4 text-slate-600">Cập nhật họ tên, số điện thoại, email liên hệ</td>
+                </tr>
+                <tr data-roles="CHU_XE NHAN_VIEN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F03</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Quản lý hồ sơ xe máy</td>
+                  <td class="py-3 px-4 text-slate-700">Chủ xe, NV</td>
+                  <td class="py-3 px-4 text-slate-600">Thêm mới, chỉnh sửa, tra cứu thông tin xe và cập nhật số kilomet</td>
+                </tr>
+                <tr data-roles="CHU_XE" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F04</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Đặt lịch bảo dưỡng</td>
+                  <td class="py-3 px-4 text-slate-700">Chủ xe</td>
+                  <td class="py-3 px-4 text-slate-600">Chọn xe, thời gian mong muốn và mô tả nhu cầu bảo dưỡng</td>
+                </tr>
+                <tr data-roles="CHU_XE NHAN_VIEN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F05</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Quản lý lịch hẹn</td>
+                  <td class="py-3 px-4 text-slate-700">NV, Chủ xe</td>
+                  <td class="py-3 px-4 text-slate-600">Xác nhận lịch, đề xuất đổi giờ, hủy lịch và cập nhật trạng thái</td>
+                </tr>
+                <tr data-roles="NHAN_VIEN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F06</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Lập phiếu dịch vụ</td>
+                  <td class="py-3 px-4 text-slate-700">Nhân viên</td>
+                  <td class="py-3 px-4 text-slate-600">Tiếp nhận xe, ghi số km thực tế, chọn hạng mục và phụ tùng thay thế</td>
+                </tr>
+                <tr data-roles="CHU_XE NHAN_VIEN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F07</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Tra cứu lịch sử bảo dưỡng</td>
+                  <td class="py-3 px-4 text-slate-700">Chủ xe, NV</td>
+                  <td class="py-3 px-4 text-slate-600">Xem chi tiết các lần bảo dưỡng, phụ tùng đã thay và chi phí theo xe</td>
+                </tr>
+                <tr data-roles="ADMIN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F08</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Quản lý danh mục dịch vụ</td>
+                  <td class="py-3 px-4 text-slate-700">Quản trị viên</td>
+                  <td class="py-3 px-4 text-slate-600">Thêm/sửa/ngừng áp dụng các hạng mục bảo dưỡng và đơn giá nhân công</td>
+                </tr>
+                <tr data-roles="NHAN_VIEN ADMIN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F09</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Quản lý phụ tùng &amp; tồn kho</td>
+                  <td class="py-3 px-4 text-slate-700">Admin, NV</td>
+                  <td class="py-3 px-4 text-slate-600">Theo dõi mã phụ tùng, đơn vị tính, giá bán và cảnh báo sắp hết hàng</td>
+                </tr>
+                <tr data-roles="CHU_XE NHAN_VIEN ADMIN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F10</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Nhắc lịch tự động</td>
+                  <td class="py-3 px-4 text-slate-700">Hệ thống</td>
+                  <td class="py-3 px-4 text-slate-600">Gửi thông báo nhắc lịch khi đến hạn theo thời gian hoặc số kilomet</td>
+                </tr>
+                <tr data-roles="ADMIN" class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-mono font-bold text-blue-800">F11</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">Báo cáo &amp; Thống kê</td>
+                  <td class="py-3 px-4 text-slate-700">Quản trị viên</td>
+                  <td class="py-3 px-4 text-slate-600">Thống kê lượt xe, số phiếu dịch vụ, phụ tùng tiêu thụ và doanh thu</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Đặc tả 2 Use Case trọng tâm (Bảng 3.2 & Bảng 3.3) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Use Case 1: Đặt lịch bảo dưỡng -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold">USE CASE • BẢNG 3.2</span>
+              <span class="text-xs font-semibold text-slate-500">Tác nhân: Chủ xe / Khách hàng</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-3">Đặt lịch bảo dưỡng xe máy</h3>
+            <div class="space-y-3 text-sm">
+              <div class="p-3 rounded-xl bg-slate-50">
+                <span class="font-bold text-blue-900">Điều kiện trước:</span>
+                <span class="text-slate-700"> Người dùng đã đăng nhập thành công và có ít nhất 01 hồ sơ xe trong tài khoản.</span>
+              </div>
+              <div>
+                <span class="font-bold text-slate-900 block mb-1">Luồng sự kiện chính:</span>
+                <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                  <li>Chủ xe chọn chức năng “Đặt lịch” trên thanh điều hướng.</li>
+                  <li>Hệ thống tải danh sách xe thuộc tài khoản.</li>
+                  <li>Chủ xe chọn phương tiện, ngày giờ mong muốn và mô tả nhu cầu kiểm tra.</li>
+                  <li>Hệ thống kiểm tra tính hợp lệ của thời gian (&gt; hiện tại) và khung giờ.</li>
+                  <li>Hệ thống lưu lịch hẹn trạng thái “Chờ xác nhận” và hiển thị mã lịch hẹn.</li>
+                </ol>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-950">
+                <strong>Ngoại lệ:</strong> Thiếu thông tin, chọn thời điểm quá khứ hoặc khung giờ kín → báo lỗi và yêu cầu chọn lại.
+              </div>
+              <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-200/80 text-xs text-blue-950">
+                <strong>Kết quả sau cùng:</strong> Bản ghi lịch hẹn được tạo và gửi thông báo tới bộ phận tiếp nhận.
+              </div>
+            </div>
+          </div>
+
+          <!-- Use Case 2: Hoàn thành phiếu dịch vụ -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold">USE CASE • BẢNG 3.3</span>
+              <span class="text-xs font-semibold text-slate-500">Tác nhân: Nhân viên kỹ thuật</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-3">Lập và hoàn thành phiếu dịch vụ bảo dưỡng</h3>
+            <div class="space-y-3 text-sm">
+              <div class="p-3 rounded-xl bg-slate-50">
+                <span class="font-bold text-blue-900">Điều kiện trước:</span>
+                <span class="text-slate-700"> Nhân viên đã đăng nhập; phương tiện đã được tiếp nhận tại xưởng.</span>
+              </div>
+              <div>
+                <span class="font-bold text-slate-900 block mb-1">Luồng sự kiện chính:</span>
+                <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                  <li>Nhân viên mở hồ sơ xe (theo biển số hoặc lịch hẹn đã xác nhận).</li>
+                  <li>Ghi nhận chỉ số công-tơ-mét (<code class="text-xs bg-slate-100 px-1 rounded">odometer_km</code>) thực tế trên xe.</li>
+                  <li>Chọn hạng mục công việc và phụ tùng thay thế kèm số lượng.</li>
+                  <li>Hệ thống tự động tính tổng chi phí dịch vụ.</li>
+                  <li>Xác nhận “Hoàn thành phiếu”: lưu lịch sử, trừ tồn kho và tạo mốc nhắc lịch kế tiếp.</li>
+                </ol>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-950">
+                <strong>Ngoại lệ:</strong> Xuất phụ tùng vượt tồn kho hiện tại hoặc đơn giá/số km không hợp lệ → chặn lưu phiếu và cảnh báo.
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-xs text-emerald-950">
+                <strong>Kết quả sau cùng:</strong> Phiếu chuyển <code class="font-mono font-bold">completed</code>, lịch sử xe và tồn kho cập nhật đồng bộ.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối 3B: Mô hình cơ sở dữ liệu (users, motorcycles, service_records) & Ma trận phân quyền -->
+      <div id="mo-hinh-du-lieu" class="reveal mb-14">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-blue-950">Mô hình cơ sở dữ liệu (8 thực thể) &amp; Phân quyền</h3>
+            <p class="text-sm text-slate-600">Gồm 8 thực thể chính: <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">users, motorcycles, appointments, service_records, service_items, parts, record_parts, reminders</code>.</p>
+          </div>
+
+          <!-- Bộ chuyển tab bảng dữ liệu -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
+            <button type="button" onclick="switchDbTab('users')" id="db-tab-users" class="db-tab px-3.5 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-bold cursor-pointer transition-all">users (Bảng 3.4)</button>
+            <button type="button" onclick="switchDbTab('motorcycles')" id="db-tab-motorcycles" class="db-tab px-3.5 py-1.5 rounded-lg text-slate-700 hover:text-blue-900 text-xs font-semibold cursor-pointer transition-all">motorcycles (Bảng 3.5)</button>
+            <button type="button" onclick="switchDbTab('service_records')" id="db-tab-service_records" class="db-tab px-3.5 py-1.5 rounded-lg text-slate-700 hover:text-blue-900 text-xs font-semibold cursor-pointer transition-all">service_records (Bảng 3.6)</button>
+            <button type="button" onclick="switchDbTab('permissions')" id="db-tab-permissions" class="db-tab px-3.5 py-1.5 rounded-lg text-slate-700 hover:text-blue-900 text-xs font-semibold cursor-pointer transition-all">Phân quyền (Bảng 3.7)</button>
+          </div>
+        </div>
+
+        <!-- Nội dung tab CSDL -->
+        <div id="db-panel-users" class="db-panel smooth-panel rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden">
+          <div class="px-5 py-3 bg-blue-900 text-white text-sm font-bold">Bảng 3.4: Cấu trúc bảng Người dùng (users)</div>
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-blue-50 text-blue-950 border-b border-blue-100">
+                  <th class="py-3 px-4 font-bold">Tên trường</th>
+                  <th class="py-3 px-4 font-bold">Kiểu dữ liệu</th>
+                  <th class="py-3 px-4 font-bold">Ràng buộc</th>
+                  <th class="py-3 px-4 font-bold">Mô tả</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">user_id</td><td class="py-3 px-4">String (UUID)</td><td class="py-3 px-4 font-semibold text-xs">PRIMARY KEY</td><td class="py-3 px-4 text-slate-600">Mã định danh duy nhất của tài khoản người dùng</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">full_name</td><td class="py-3 px-4">String (100)</td><td class="py-3 px-4 text-xs">NOT NULL</td><td class="py-3 px-4 text-slate-600">Họ và tên đầy đủ của khách hàng hoặc nhân viên</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">phone</td><td class="py-3 px-4">String (15)</td><td class="py-3 px-4 font-semibold text-xs">UNIQUE, NOT NULL</td><td class="py-3 px-4 text-slate-600">Số điện thoại liên hệ chính thức</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">email</td><td class="py-3 px-4">String (100)</td><td class="py-3 px-4 text-xs">NULLABLE</td><td class="py-3 px-4 text-slate-600">Địa chỉ email phục vụ đăng nhập và khôi phục mật khẩu</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">role</td><td class="py-3 px-4">Enum</td><td class="py-3 px-4 text-xs">NOT NULL</td><td class="py-3 px-4 text-slate-600">Vai trò phân quyền: <code class="text-xs bg-slate-100 px-1 rounded">customer</code>, <code class="text-xs bg-slate-100 px-1 rounded">staff</code> hoặc <code class="text-xs bg-slate-100 px-1 rounded">admin</code></td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">created_at</td><td class="py-3 px-4">Timestamp</td><td class="py-3 px-4 text-xs">NOT NULL</td><td class="py-3 px-4 text-slate-600">Thời điểm khởi tạo tài khoản</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="db-panel-motorcycles" class="db-panel smooth-panel hidden rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden">
+          <div class="px-5 py-3 bg-blue-900 text-white text-sm font-bold">Bảng 3.5: Cấu trúc bảng Hồ sơ xe máy (motorcycles)</div>
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-blue-50 text-blue-950 border-b border-blue-100">
+                  <th class="py-3 px-4 font-bold">Tên trường</th>
+                  <th class="py-3 px-4 font-bold">Kiểu dữ liệu</th>
+                  <th class="py-3 px-4 font-bold">Ràng buộc</th>
+                  <th class="py-3 px-4 font-bold">Mô tả</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">vehicle_id</td><td class="py-3 px-4">String (UUID)</td><td class="py-3 px-4 font-semibold text-xs">PRIMARY KEY</td><td class="py-3 px-4 text-slate-600">Mã định danh duy nhất của phương tiện</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">owner_id</td><td class="py-3 px-4">String (UUID)</td><td class="py-3 px-4 font-semibold text-xs">FOREIGN KEY</td><td class="py-3 px-4 text-slate-600">Tham chiếu đến <code class="text-xs bg-slate-100 px-1 rounded">users.user_id</code> của chủ sở hữu xe</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">plate_number</td><td class="py-3 px-4">String (20)</td><td class="py-3 px-4 text-xs">NOT NULL, INDEX</td><td class="py-3 px-4 text-slate-600">Biển kiểm soát xe máy (ví dụ: 15B3-123.45)</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">brand</td><td class="py-3 px-4">String (50)</td><td class="py-3 px-4 text-xs">NOT NULL</td><td class="py-3 px-4 text-slate-600">Hãng sản xuất (Honda, Yamaha, Piaggio, SYM...)</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">model</td><td class="py-3 px-4">String (50)</td><td class="py-3 px-4 text-xs">NOT NULL</td><td class="py-3 px-4 text-slate-600">Tên dòng xe (Air Blade, Vision, Exciter...)</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">year</td><td class="py-3 px-4">Integer</td><td class="py-3 px-4 text-xs">NULLABLE</td><td class="py-3 px-4 text-slate-600">Năm sản xuất hoặc năm đăng ký lần đầu</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">current_km</td><td class="py-3 px-4">Integer</td><td class="py-3 px-4 text-xs">DEFAULT 0</td><td class="py-3 px-4 text-slate-600">Chỉ số công-tơ-mét (km) cập nhật gần nhất</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="db-panel-service_records" class="db-panel smooth-panel hidden rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden">
+          <div class="px-5 py-3 bg-blue-900 text-white text-sm font-bold">Bảng 3.6: Cấu trúc bảng Phiếu dịch vụ (service_records)</div>
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-blue-50 text-blue-950 border-b border-blue-100">
+                  <th class="py-3 px-4 font-bold">Tên trường</th>
+                  <th class="py-3 px-4 font-bold">Kiểu dữ liệu</th>
+                  <th class="py-3 px-4 font-bold">Ràng buộc</th>
+                  <th class="py-3 px-4 font-bold">Mô tả</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">record_id</td><td class="py-3 px-4">String (UUID)</td><td class="py-3 px-4 font-semibold text-xs">PRIMARY KEY</td><td class="py-3 px-4 text-slate-600">Mã phiếu dịch vụ tự sinh theo ngày (VD: PDV2026121501)</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">vehicle_id</td><td class="py-3 px-4">String (UUID)</td><td class="py-3 px-4 font-semibold text-xs">FOREIGN KEY</td><td class="py-3 px-4 text-slate-600">Tham chiếu đến <code class="text-xs bg-slate-100 px-1 rounded">motorcycles.vehicle_id</code></td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">appointment_id</td><td class="py-3 px-4">String (UUID)</td><td class="py-3 px-4 text-xs">FK, NULLABLE</td><td class="py-3 px-4 text-slate-600">Mã lịch hẹn liên kết (nếu khách đặt lịch trước)</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">staff_id</td><td class="py-3 px-4">String (UUID)</td><td class="py-3 px-4 font-semibold text-xs">FOREIGN KEY</td><td class="py-3 px-4 text-slate-600">Tham chiếu đến <code class="text-xs bg-slate-100 px-1 rounded">users.user_id</code> của nhân viên phụ trách</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">service_date</td><td class="py-3 px-4">Timestamp</td><td class="py-3 px-4 text-xs">NOT NULL</td><td class="py-3 px-4 text-slate-600">Thời điểm tiếp nhận và thực hiện bảo dưỡng</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">odometer_km</td><td class="py-3 px-4">Integer</td><td class="py-3 px-4 text-xs">NOT NULL</td><td class="py-3 px-4 text-slate-600">Số kilomet thực tế ghi nhận trên đồng hồ xe</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">total_cost</td><td class="py-3 px-4">Double</td><td class="py-3 px-4 text-xs">DEFAULT 0</td><td class="py-3 px-4 text-slate-600">Tổng chi phí dịch vụ và phụ tùng (đơn vị: VNĐ)</td></tr>
+                <tr><td class="py-3 px-4 font-mono font-semibold text-blue-900">status</td><td class="py-3 px-4">Enum</td><td class="py-3 px-4 text-xs">NOT NULL</td><td class="py-3 px-4 text-slate-600">Trạng thái phiếu: <code class="text-xs bg-slate-100 px-1 rounded">in_progress</code>, <code class="text-xs bg-slate-100 px-1 rounded">completed</code>, <code class="text-xs bg-slate-100 px-1 rounded">cancelled</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="db-panel-permissions" class="db-panel smooth-panel hidden rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden">
+          <div class="px-5 py-3 bg-blue-900 text-white text-sm font-bold">Bảng 3.7: Ma trận phân quyền chức năng theo vai trò</div>
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-blue-50 text-blue-950 border-b border-blue-100">
+                  <th class="py-3 px-4 font-bold">Nhóm chức năng</th>
+                  <th class="py-3 px-4 font-bold">Chủ xe</th>
+                  <th class="py-3 px-4 font-bold">Nhân viên</th>
+                  <th class="py-3 px-4 font-bold">Quản trị viên</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-3 px-4 font-medium text-slate-900">Xem / cập nhật hồ sơ cá nhân</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td></tr>
+                <tr><td class="py-3 px-4 font-medium text-slate-900">Quản lý hồ sơ xe máy</td><td class="py-3 px-4 text-blue-800">Xe của mình</td><td class="py-3 px-4 text-blue-800">Theo nghiệp vụ</td><td class="py-3 px-4 text-emerald-700 font-semibold">Toàn quyền</td></tr>
+                <tr><td class="py-3 px-4 font-medium text-slate-900">Tạo lịch hẹn bảo dưỡng</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td><td class="py-3 px-4 text-blue-800">Có thể tạo hộ</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td></tr>
+                <tr><td class="py-3 px-4 font-medium text-slate-900">Xác nhận / điều phối lịch hẹn</td><td class="py-3 px-4 text-slate-400">Không</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td></tr>
+                <tr><td class="py-3 px-4 font-medium text-slate-900">Lập và hoàn thành phiếu dịch vụ</td><td class="py-3 px-4 text-slate-400">Không</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td></tr>
+                <tr><td class="py-3 px-4 font-medium text-slate-900">Quản lý danh mục dịch vụ &amp; đơn giá</td><td class="py-3 px-4 text-slate-400">Không</td><td class="py-3 px-4 text-slate-400">Không</td><td class="py-3 px-4 text-emerald-700 font-semibold">Có</td></tr>
+                <tr><td class="py-3 px-4 font-medium text-slate-900">Quản lý kho phụ tùng &amp; nhập hàng</td><td class="py-3 px-4 text-slate-400">Không</td><td class="py-3 px-4 text-blue-800">Xem tồn kho</td><td class="py-3 px-4 text-emerald-700 font-semibold">Toàn quyền</td></tr>
+                <tr><td class="py-3 px-4 font-medium text-slate-900">Xem báo cáo thống kê doanh thu</td><td class="py-3 px-4 text-slate-400">Không</td><td class="py-3 px-4 text-blue-800">Giới hạn cá nhân</td><td class="py-3 px-4 text-emerald-700 font-semibold">Toàn cửa hàng</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối 3C: Giao diện ứng dụng di động & Mã nguồn ServiceRecordModel -->
+      <div id="giao-dien-ma-nguon" class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Mô phỏng 3 màn hình chính của ứng dụng di động -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-800">Hình 3.2 • Giao diện di động</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Các màn hình chính ứng dụng Flutter</h3>
+            </div>
+            <span class="text-xs text-slate-500">Thanh điều hướng: Trang chủ, Xe của tôi, Lịch hẹn, Lịch sử, Tài khoản</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Màn hình 1: Trang chủ -->
+            <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-blue-900 text-white px-3.5 py-2.5 text-xs font-bold tracking-wide">TRANG CHỦ</div>
+              <div class="p-3.5 space-y-3 text-xs flex-1">
+                <div>
+                  <div class="font-extrabold text-slate-900 text-sm">Xin chào, Quang Hiển</div>
+                  <div class="text-slate-500 text-[11px]">Thông tin phương tiện</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-100">
+                  <div class="font-bold text-blue-950 text-sm">Honda Air Blade</div>
+                  <div class="text-slate-600 mt-0.5">Biển số: 15-B1 ••••</div>
+                  <div class="text-blue-800 font-semibold mt-0.5">Số km hiện tại: 12.500 km</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200/80">
+                  <div class="font-bold text-amber-950">Kiểm tra định kỳ</div>
+                  <div class="text-amber-800 text-[11px] mt-0.5">Ngày hẹn: 20/12/2026</div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold text-slate-700 mb-1.5">Truy cập nhanh</div>
+                  <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-semibold text-blue-900">
+                    <span class="py-1.5 px-1 rounded-lg bg-blue-50">Quản lý xe</span>
+                    <span class="py-1.5 px-1 rounded-lg bg-blue-50">Đặt lịch</span>
+                    <span class="py-1.5 px-1 rounded-lg bg-blue-50">Lịch sử</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Màn hình 2: Lịch bảo dưỡng -->
+            <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-blue-900 text-white px-3.5 py-2.5 text-xs font-bold tracking-wide">LỊCH BẢO DƯỠNG</div>
+              <div class="p-3.5 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                  <div class="font-extrabold text-slate-900 text-sm">Lịch hẹn của tôi</div>
+                  <div class="p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-blue-950">20/12/2026</div>
+                    <div class="text-slate-600">Kiểm tra định kỳ</div>
+                    <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-semibold">Chờ xác nhận</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-blue-950">05/11/2026</div>
+                    <div class="text-slate-600">Thay dầu động cơ</div>
+                    <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Đã hoàn thành</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-blue-950">12/09/2026</div>
+                    <div class="text-slate-600">Kiểm tra phanh</div>
+                    <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Đã hoàn thành</span>
+                  </div>
+                </div>
+                <button type="button" onclick="showToast('Luồng đặt lịch mới mở trên ứng dụng Flutter (F04).')" class="w-full py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-[11px] tracking-wide cursor-pointer transition-colors">
+                  ĐẶT LỊCH MỚI
+                </button>
+              </div>
+            </div>
+
+            <!-- Màn hình 3: Lịch sử dịch vụ -->
+            <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+              <div class="bg-blue-900 text-white px-3.5 py-2.5 text-xs font-bold tracking-wide">LỊCH SỬ DỊCH VỤ</div>
+              <div class="p-3.5 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                  <div>
+                    <div class="font-extrabold text-slate-900 text-sm">Lịch sử bảo dưỡng</div>
+                    <div class="text-slate-500 text-[11px]">Tra cứu theo từng phương tiện</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-blue-950">05/11/2026</div>
+                    <div class="text-slate-600">Thay dầu động cơ</div>
+                    <div class="font-bold text-blue-800 mt-0.5">250.000 đ</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-slate-900">12/09/2026</div>
+                    <div class="text-slate-600">Kiểm tra phanh, lốp</div>
+                    <div class="font-bold text-blue-800 mt-0.5">120.000 đ</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl border border-slate-200">
+                    <div class="font-bold text-slate-900">18/06/2026</div>
+                    <div class="text-slate-600">Bảo dưỡng tổng quát</div>
+                    <div class="font-bold text-blue-800 mt-0.5">450.000 đ</div>
+                  </div>
+                </div>
+                <p class="text-[10px] text-slate-400">* Dữ liệu giao diện minh họa trên báo cáo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mã nguồn lớp ServiceRecordModel (Dart) -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 overflow-hidden shadow-soft">
+          <div class="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="ml-2 font-mono text-xs text-slate-300">lib/models/service_record_model.dart</span>
+            </div>
+            <button
+              type="button"
+              onclick="copyCodeSnippet()"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer transition-colors"
+            >
+              <i id="copy-code-icon" class="fa-regular fa-copy"></i>
+              <span id="copy-code-text">Sao chép</span>
+            </button>
+          </div>
+          <pre id="dart-code-block" class="p-4 sm:p-5 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto custom-scrollbar text-sky-100"><code>class ServiceRecordModel {
+  final String recordId;
+  final String vehicleId;
+  final String staffId;
+  final DateTime serviceDate;
+  final int odometerKm;
+  final double totalCost;
+  final String status;
+
+  ServiceRecordModel({
+    required this.recordId,
+    required this.vehicleId,
+    required this.staffId,
+    required this.serviceDate,
+    required this.odometerKm,
+    required this.totalCost,
+    required this.status,
+  });
+
+  Map&lt;String, dynamic&gt; toMap() =&gt; {
+        'record_id': recordId,
+        'vehicle_id': vehicleId,
+        'staff_id': staffId,
+        'service_date': serviceDate.toIso8601String(),
+        'odometer_km': odometerKm,
+        'total_cost': totalCost,
+        'status': status,
+      };
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN 4: KIỂM THỬ & ĐÁNH GIÁ SẢN PHẨM (TC01 - TC12) -->
+  <section id="kiem-thu" class="py-16 sm:py-20 bg-slate-50/80 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider">Chương 3.4 • Kiểm thử chức năng</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Bảng 3.8: 12 Kịch bản kiểm thử (TC01 – TC12)</h2>
+          <p class="text-sm text-slate-600 mt-1">Bao gồm luồng chính, kiểm tra biên dữ liệu (số km giảm bất thường, vượt tồn kho, thời gian quá khứ) và phân quyền.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold shrink-0">
+          <i class="fa-solid fa-circle-check text-emerald-600"></i>
+          <span>Kết quả: 12/12 Đạt (Pass)</span>
+        </div>
+      </div>
+
+      <div class="reveal rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden">
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-blue-950 text-white">
+                <th class="py-3.5 px-4 font-bold whitespace-nowrap">Mã TC</th>
+                <th class="py-3.5 px-4 font-bold whitespace-nowrap">Chức năng</th>
+                <th class="py-3.5 px-4 font-bold">Các bước thực hiện</th>
+                <th class="py-3.5 px-4 font-bold">Kết quả mong đợi</th>
+                <th class="py-3.5 px-4 font-bold whitespace-nowrap">Kết quả thực tế</th>
+                <th class="py-3.5 px-4 font-bold whitespace-nowrap">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC01</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Đăng nhập hợp lệ</td>
+                <td class="py-3 px-4 text-slate-600">Nhập đúng SĐT/Email và mật khẩu, nhấn Đăng nhập</td>
+                <td class="py-3 px-4 text-slate-600">Đăng nhập thành công, mở Trang chủ</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC02</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Đăng nhập sai mật khẩu</td>
+                <td class="py-3 px-4 text-slate-600">Nhập đúng tài khoản nhưng sai mật khẩu</td>
+                <td class="py-3 px-4 text-slate-600">Thông báo lỗi, không tạo phiên đăng nhập</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC03</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Thêm hồ sơ xe mới</td>
+                <td class="py-3 px-4 text-slate-600">Nhập đầy đủ biển số 15B3-123.45, hãng Honda, số km</td>
+                <td class="py-3 px-4 text-slate-600">Lưu xe thành công và hiển thị trong danh sách</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC04</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Thiếu biển số xe</td>
+                <td class="py-3 px-4 text-slate-600">Để trống trường biển số và nhấn Lưu thông tin</td>
+                <td class="py-3 px-4 text-slate-600">Chặn lưu và hiển thị cảnh báo bắt buộc nhập</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC05</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Số km giảm bất thường</td>
+                <td class="py-3 px-4 text-slate-600">Xe đang lưu 12.500 km, nhập 11.000 km khi cập nhật</td>
+                <td class="py-3 px-4 text-slate-600">Cảnh báo số km thấp hơn mức cũ, yêu cầu xác nhận</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC06</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Đặt lịch bảo dưỡng</td>
+                <td class="py-3 px-4 text-slate-600">Chọn xe, ngày giờ hợp lệ trong tương lai và gửi lịch</td>
+                <td class="py-3 px-4 text-slate-600">Tạo lịch hẹn ở trạng thái Chờ xác nhận</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC07</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Đặt lịch thời gian quá khứ</td>
+                <td class="py-3 px-4 text-slate-600">Chọn thời điểm nhỏ hơn ngày giờ hiện tại</td>
+                <td class="py-3 px-4 text-slate-600">Chặn gửi lịch và yêu cầu chọn lại khung giờ</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC08</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Hủy lịch hẹn đang chờ</td>
+                <td class="py-3 px-4 text-slate-600">Chủ xe mở lịch hẹn Chờ xác nhận và nhấn Hủy lịch</td>
+                <td class="py-3 px-4 text-slate-600">Trạng thái chuyển sang Đã hủy, giải phóng giờ</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC09</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Xuất phụ tùng vượt tồn</td>
+                <td class="py-3 px-4 text-slate-600">Nhân viên nhập số lượng phụ tùng 10 khi kho còn 3</td>
+                <td class="py-3 px-4 text-slate-600">Chặn lưu phiếu và thông báo không đủ tồn kho</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC10</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Tự động cộng tổng tiền</td>
+                <td class="py-3 px-4 text-slate-600">Thêm công thay dầu (30.000đ) và nhớt (150.000đ)</td>
+                <td class="py-3 px-4 text-slate-600">Tổng chi phí tự động tính chính xác 180.000đ</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC11</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Tra cứu lịch sử xe</td>
+                <td class="py-3 px-4 text-slate-600">Chọn một xe đã hoàn thành phiếu dịch vụ</td>
+                <td class="py-3 px-4 text-slate-600">Hiển thị đầy đủ danh sách các lần bảo dưỡng</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/40">
+                <td class="py-3 px-4 font-mono font-bold text-blue-900">TC12</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Phân quyền quản trị</td>
+                <td class="py-3 px-4 text-slate-600">Dùng tài khoản Chủ xe truy cập chức năng Quản trị</td>
+                <td class="py-3 px-4 text-slate-600">Từ chối truy cập và ẩn menu quản trị hệ thống</td>
+                <td class="py-3 px-4 text-slate-700">Đúng như mong đợi</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pass</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN 5: NHẬT KÝ THỰC TẬP 8 TUẦN & KẾT LUẬN / HƯỚNG PHÁT TRIỂN -->
+  <section id="nhat-ky-ket-luan" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal max-w-3xl mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider">Chương 4 • Kết luận &amp; Hướng phát triển</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Nhật ký thực tập 8 tuần, kết luận &amp; hướng mở rộng</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">
+          Tổng hợp quá trình thực hiện từng tuần, các giải pháp khắc phục khó khăn kỹ thuật, hạn chế hiện tại và định hướng phát triển tiếp theo của hệ thống.
+        </p>
+      </div>
+
+      <!-- Nhật ký thực tập 8 tuần (Bảng 4.1 dạng timeline trực quan) -->
+      <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white text-xs font-bold">Tuần 1</span>
+            <span class="text-xs font-medium text-slate-500">MS Word, Sổ tay nghiệp vụ</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">Khảo sát nghiệp vụ thực tế</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Tiếp nhận đề tài tại Công ty TNHH Tất Thành Vũ, khảo sát quy trình tiếp nhận xe và bảo dưỡng; xác định 3 nhóm tác nhân và 11 yêu cầu chức năng.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white text-xs font-bold">Tuần 2</span>
+            <span class="text-xs font-medium text-slate-500">UML, Figma</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">Phân tích &amp; Thiết kế hệ thống</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Hoàn thiện sơ đồ Use Case, thiết kế 8 bảng dữ liệu và bản phác thảo luồng giao diện UI/UX cho người dùng di động.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-800 text-white text-xs font-bold">Tuần 3 – 4</span>
+            <span class="text-xs font-medium text-slate-500">Flutter, Dart, Firebase</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">Xác thực &amp; Hồ sơ xe máy</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Khởi tạo dự án Flutter, cấu hình Firebase Auth và Cloud Firestore; hoàn thành đăng ký/đăng nhập phân quyền và CRUD hồ sơ xe.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-800 text-white text-xs font-bold">Tuần 5 – 6</span>
+            <span class="text-xs font-medium text-slate-500">Flutter, Riverpod, Firestore</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">Đặt lịch, Phiếu dịch vụ &amp; Kho</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Phát triển luồng đặt lịch bảo dưỡng, tiếp nhận xe, lập phiếu dịch vụ, tự động tính tổng chi phí và khấu trừ tồn kho an toàn.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-700 text-white text-xs font-bold">Tuần 7</span>
+            <span class="text-xs font-medium text-slate-500">Local Notifications, Emulator</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">Nhắc lịch, Thống kê &amp; Kiểm thử</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Tích hợp nhắc lịch định kỳ, báo cáo thống kê doanh thu và chạy toàn bộ kịch bản kiểm thử đạt tỷ lệ 100% Pass.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-700 text-white text-xs font-bold">Tuần 8</span>
+            <span class="text-xs font-medium text-slate-500">Git/GitHub, MS Word</span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">Hoàn thiện báo cáo &amp; Bàn giao</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Rà soát mã nguồn, hoàn thiện báo cáo thực tập tốt nghiệp theo mẫu của Khoa CNTT và xin nhận xét xác nhận từ đơn vị.
+          </p>
+        </div>
+      </div>
+
+      <!-- Khó khăn & Giải pháp khắc phục -->
+      <div class="reveal rounded-2xl border border-blue-100 bg-blue-50/50 p-6 mb-12">
+        <h3 class="text-lg font-extrabold text-blue-950 mb-4">Khó khăn gặp phải &amp; Giải pháp khắc phục</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">1. Chu kỳ bảo dưỡng đa dạng dòng xe</div>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              <strong>Giải pháp:</strong> Thiết kế tham số chu kỳ linh hoạt theo từng hạng mục và lưu vết theo chỉ số km thực tế thay vì áp cứng một mốc cố định.
+            </p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">2. Nguy cơ nhập số km giảm bất thường</div>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              <strong>Giải pháp:</strong> Đối chiếu tự động với <code class="text-xs bg-slate-100 px-1 rounded">current_km</code> và yêu cầu hộp thoại xác nhận khi phát hiện số km thấp hơn mức cũ.
+            </p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <div class="font-bold text-slate-900 mb-1">3. Thông báo nền bị trễ trên Android</div>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              <strong>Giải pháp:</strong> Bổ sung hướng dẫn cấp quyền thông báo rõ ràng và hiển thị khu vực nhắc việc trực quan ngay trên màn hình Trang chủ.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kết luận, Hạn chế hiện tại & Hướng phát triển -->
+      <div id="huong-phat-trien" class="reveal grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Kết quả đạt được & Hạn chế còn tồn tại -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
+          <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold">KẾT LUẬN</span>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-2 mb-3">Kết quả đạt được &amp; Hạn chế hiện tại</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Đề tài đã giải quyết bài toán số hóa quy trình quản lý bảo dưỡng xe máy tại <strong>Công ty TNHH Tất Thành Vũ</strong>: giúp chủ xe chủ động theo dõi lịch sử, chi phí và nhắc lịch; hỗ trợ kỹ thuật viên lập phiếu nhanh và cung cấp báo cáo thống kê minh bạch.
+          </p>
+          <div class="p-4 rounded-xl bg-amber-50/90 border border-amber-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1.5">Hạn chế còn tồn tại</div>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-amber-950 space-y-1">
+              <li>Mới tập trung cho mô hình một cơ sở bảo dưỡng độc lập.</li>
+              <li>Chưa tích hợp cổng thanh toán chuyển khoản trực tuyến (VietQR) và xuất hóa đơn điện tử.</li>
+              <li>Dữ liệu công-tơ-mét vẫn phụ thuộc vào thao tác nhập thủ công.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Hướng phát triển -->
+        <div class="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-950 to-blue-800 text-white p-6 shadow-card">
+          <span class="px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-bold">HƯỚNG PHÁT TRIỂN</span>
+          <h3 class="text-xl font-extrabold text-white mt-2 mb-4">Định hướng mở rộng hệ thống</h3>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="w-9 h-9 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-qrcode text-base"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white">Quét mã QR gắn trên thẻ xe</h4>
+                <p class="text-xs sm:text-sm text-blue-100 mt-0.5">Tiếp nhận phương tiện và tra cứu hồ sơ nhanh chóng tại quầy xưởng.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="w-9 h-9 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-globe text-base"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white">Phân hệ Web quản trị chuỗi nhiều chi nhánh</h4>
+                <p class="text-xs sm:text-sm text-blue-100 mt-0.5">Mở rộng quy mô quản lý tập trung cho chuỗi cơ sở bảo dưỡng và biểu đồ chi phí vòng đời xe.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="w-9 h-9 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-money-bill-transfer text-base"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white">Thanh toán không tiền mặt (VietQR)</h4>
+                <p class="text-xs sm:text-sm text-blue-100 mt-0.5">Tích hợp thanh toán chuyển khoản trực tuyến và đối soát tự động trên phiếu dịch vụ.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-950 text-blue-100 py-10 border-t border-blue-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-extrabold text-white text-base">Báo cáo Thực tập Tốt nghiệp • Khoa CNTT — Trường Đại học Hải Phòng</div>
+        <p class="text-xs sm:text-sm text-blue-200/90 mt-1">
+          Sinh viên: <strong>Phạm Vũ Quang Hiển</strong> (MSSV: 233148201160 • Lớp CNTT3.K24) • GVHD: ThS. Phạm Thị Thùy Ni • CBHD: Thạch Thị Huyền
+        </p>
+        <p class="text-xs text-blue-300/80 mt-1">
+          Đề tài: Xây dựng ứng dụng quản lý bảo dưỡng xe máy trên nền tảng di động tại Công ty TNHH Tất Thành Vũ (Tháng 12/2026)
+        </p>
+      </div>
+
+      <a href="#tong-quan" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-all shrink-0">
+        <i class="fa-solid fa-arrow-up"></i>
+        <span>Lên đầu trang</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Modal điều hướng nhanh từng phần -->
+  <div id="quick-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden smooth-panel">
+      <div class="px-5 py-4 bg-blue-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2 font-bold text-base">
+          <i class="fa-solid fa-compass"></i>
+          <span>Điều hướng nhanh nội dung báo cáo</span>
+        </div>
+        <button type="button" onclick="closeQuickModal()" aria-label="Đóng cửa sổ" class="w-8 h-8 rounded-lg hover:bg-white/15 flex items-center justify-center cursor-pointer transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+        <a href="#tong-quan" onclick="closeQuickModal()" class="p-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/60 transition-all">
+          <div class="font-bold text-blue-950">1. Tổng quan &amp; Đơn vị</div>
+          <div class="text-xs text-slate-500">Thông tin SV, cơ cấu &amp; chu kỳ</div>
+        </a>
+        <a href="#cong-nghe" onclick="closeQuickModal()" class="p-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/60 transition-all">
+          <div class="font-bold text-blue-950">2. Công nghệ &amp; Kiến trúc</div>
+          <div class="text-xs text-slate-500">Flutter, Firebase, 3 tầng</div>
+        </a>
+        <a href="#quy-tac-nghiep-vu" onclick="closeQuickModal()" class="p-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/60 transition-all">
+          <div class="font-bold text-blue-950">3. Quy tắc nghiệp vụ</div>
+          <div class="text-xs text-slate-500">+2.000 km / +60 ngày, chi phí, kho</div>
+        </a>
+        <a href="#yeu-cau-usecase" onclick="closeQuickModal()" class="p-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/60 transition-all">
+          <div class="font-bold text-blue-950">4. F01–F11 &amp; Use Case</div>
+          <div class="text-xs text-slate-500">Đặt lịch &amp; hoàn thành phiếu</div>
+        </a>
+        <a href="#mo-hinh-du-lieu" onclick="closeQuickModal()" class="p-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/60 transition-all">
+          <div class="font-bold text-blue-950">5. CSDL &amp; Phân quyền</div>
+          <div class="text-xs text-slate-500">users, motorcycles, service_records</div>
+        </a>
+        <a href="#giao-dien-ma-nguon" onclick="closeQuickModal()" class="p-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/60 transition-all">
+          <div class="font-bold text-blue-950">6. Giao diện &amp; Dart Model</div>
+          <div class="text-xs text-slate-500">UI di động &amp; ServiceRecordModel</div>
+        </a>
+        <a href="#kiem-thu" onclick="closeQuickModal()" class="p-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/60 transition-all">
+          <div class="font-bold text-blue-950">7. Kiểm thử TC01–TC12</div>
+          <div class="text-xs text-slate-500">12/12 kịch bản đạt Pass</div>
+        </a>
+        <a href="#nhat-ky-ket-luan" onclick="closeQuickModal()" class="p-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/60 transition-all">
+          <div class="font-bold text-blue-950">8. Nhật ký &amp; Kết luận</div>
+          <div class="text-xs text-slate-500">8 tuần, hạn chế, QR &amp; VietQR</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo nổi (Toast) thay thế alert() -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-blue-950 text-white px-4 py-3 text-xs sm:text-sm font-medium shadow-xl border border-blue-700/60">
+    <div class="flex items-center gap-2.5">
+      <i class="fa-solid fa-circle-info text-sky-400"></i>
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <script>
+    // 1. Điều khiển menu di động
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    function closeMobileMenu() {
+      if (!mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuIcon.classList.remove('fa-xmark');
+        mobileMenuIcon.classList.add('fa-bars');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      mobileMenuIcon.classList.toggle('fa-bars', !isHidden);
+      mobileMenuIcon.classList.toggle('fa-xmark', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // 2. Modal điều hướng nhanh
+    const quickModal = document.getElementById('quick-modal');
+    function openQuickModal() {
+      quickModal.classList.remove('hidden');
+      quickModal.classList.add('flex');
+    }
+    function closeQuickModal() {
+      quickModal.classList.add('hidden');
+      quickModal.classList.remove('flex');
+    }
+    quickModal.addEventListener('click', (e) => {
+      if (e.target === quickModal) closeQuickModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeQuickModal();
+    });
+
+    // 3. Thanh tiến độ cuộn & Highlight mục điều hướng hiện tại
+    const scrollProgress = document.getElementById('scroll-progress');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('[data-nav-link]');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgress.style.width = progress + '%';
+
+      let currentId = '';
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 130;
+        if (scrollTop >= top) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href').replace('#', '');
+        if (href === currentId) {
+          link.classList.add('bg-blue-100/80', 'text-blue-950', 'font-bold');
+          link.classList.remove('text-slate-600', 'font-medium');
+        } else {
+          link.classList.remove('bg-blue-100/80', 'text-blue-950', 'font-bold');
+          link.classList.add('text-slate-600', 'font-medium');
+        }
+      });
+    }, { passive: true });
+
+    // 4. Hiệu ứng xuất hiện mượt khi cuộn tới từng khối
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // 5. Lọc 11 chức năng (F01 - F11) theo vai trò
+    function filterFunctions(role) {
+      const rows = document.querySelectorAll('#functions-tbody tr');
+      rows.forEach((row) => {
+        const roles = row.getAttribute('data-roles') || '';
+        if (role === 'ALL' || roles.includes(role)) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.fn-filter-btn').forEach((btn) => {
+        btn.classList.remove('bg-white', 'text-blue-950', 'font-bold');
+        btn.classList.add('bg-blue-800/80', 'text-white', 'font-semibold');
+      });
+
+      const activeBtn = document.getElementById('btn-fn-' + role);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-blue-800/80', 'text-white', 'font-semibold');
+        activeBtn.classList.add('bg-white', 'text-blue-950', 'font-bold');
+      }
+    }
+
+    // 6. Chuyển tab bảng cơ sở dữ liệu & phân quyền
+    function switchDbTab(tabKey) {
+      document.querySelectorAll('.db-panel').forEach((panel) => panel.classList.add('hidden'));
+      const targetPanel = document.getElementById('db-panel-' + tabKey);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      document.querySelectorAll('.db-tab').forEach((tab) => {
+        tab.classList.remove('bg-blue-900', 'text-white', 'font-bold');
+        tab.classList.add('text-slate-700', 'font-semibold');
+      });
+
+      const activeTab = document.getElementById('db-tab-' + tabKey);
+      if (activeTab) {
+        activeTab.classList.remove('text-slate-700', 'font-semibold');
+        activeTab.classList.add('bg-blue-900', 'text-white', 'font-bold');
+      }
+    }
+
+    // 7. Sao chép đoạn mã ServiceRecordModel an toàn
+    function copyCodeSnippet() {
+      const codeEl = document.getElementById('dart-code-block');
+      const iconEl = document.getElementById('copy-code-icon');
+      const textEl = document.getElementById('copy-code-text');
+      if (!codeEl) return;
+
+      const textToCopy = codeEl.innerText;
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = textToCopy;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'absolute';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+
+        iconEl.className = 'fa-solid fa-check';
+        textEl.textContent = 'Đã sao chép';
+        showToast('Đã sao chép mã nguồn ServiceRecordModel (Dart).');
+
+        setTimeout(() => {
+          iconEl.className = 'fa-regular fa-copy';
+          textEl.textContent = 'Sao chép';
+        }, 2000);
+      } catch (err) {
+        showToast('Không thể sao chép tự động, vui lòng bôi đen đoạn mã.');
+      }
+    }
+
+    // 8. Hiển thị thông báo ngắn gọn ở góc màn hình
+    let toastTimeout;
+    function showToast(msg) {
+      const toastBox = document.getElementById('toast-box');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toastBox.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.add('hidden');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
